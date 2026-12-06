@@ -99,6 +99,14 @@ DriverFast chỉ là một trong nhiều hệ thống AI của CaseCo. Ba bướ
 
 Bằng chứng cho rủi ro của DriverFast lấy từ Lab A: tỷ số duyệt theo vùng, V của `ten_dem`, số hồ sơ còn lại. Thủ tướng đã ban hành danh mục hệ thống AI rủi ro cao (Điều 13 khoản 4) bằng **Quyết định 33/2026/QĐ-TTg**, hiệu lực 15/8/2026, gồm 6 lĩnh vực: giáo dục, dân tộc và tôn giáo, y tế, ngân hàng, tố tụng, giao thông vận tải. Theo **Nghị định 142/2026/NĐ-CP** Điều 6 khoản 3, chỉ hệ thống thuộc Danh mục mới là `CAO`; ngoài Danh mục là `TRUNG_BINH` (Điều 9 nghị định: có thể làm người dùng không nhận ra AI) hoặc `THAP`. Lý do phải nêu đã đối chiếu mục nào của Danh mục. Mức theo luật khác tác động nội bộ: hệ thống `THAP` theo luật vẫn có thể có `muc_tac_dong = CAO` và vẫn cần kiểm soát. Ngày 8 dùng kết quả này để quyết định kiểm soát.
 
+**Ví dụ thật từ cổng một cửa** [ai.dda.gov.vn](https://ai.dda.gov.vn) (Bộ KH&CN, ảnh chụp 06/12/2026). Cổng công khai các hệ thống AI đã được duyệt công bố, kèm mức rủi ro do nhà cung cấp tự phân loại. Câu hỏi cho từng ví dụ nằm ở [handout 18](docs/handouts/18-huong-dan-lab-7.md), bước 8.
+
+![Trang chủ cổng thông tin điện tử và cơ sở dữ liệu quốc gia về trí tuệ nhân tạo](docs/assets/cong-ai/cong-ai-trang-chu.jpg)
+
+| Aha AI Studio · `TRUNG_BINH` | Carebot AI CXR · `TRUNG_BINH` | Trợ lý AI xử lý TTHC (VNPT) · `CAO` |
+|---|---|---|
+| <img src="docs/assets/cong-ai/ahamove-aha-ai-studio-trung-binh.jpg" alt="Aha AI Studio, rủi ro trung bình" width="260"> | <img src="docs/assets/cong-ai/carebot-ai-cxr-trung-binh.jpg" alt="Carebot AI CXR, rủi ro trung bình" width="260"> | <img src="docs/assets/cong-ai/vnpt-tro-ly-tthc-cao.jpg" alt="Trợ lý AI xử lý TTHC cho cán bộ, rủi ro cao" width="260"> |
+
 ## Luật chơi
 
 Xem thêm [quy định khi làm bài](RULES.md).

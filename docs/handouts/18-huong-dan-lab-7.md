@@ -129,6 +129,8 @@ Luật 134 Điều 9 khoản 2 nêu ba tiêu chí (quyền con người, lĩnh v
 
 **Ví dụ thật trên cổng một cửa.** Cổng thông tin điện tử và cơ sở dữ liệu quốc gia về trí tuệ nhân tạo (https://ai.dda.gov.vn, Cục Công nghệ số và Trí tuệ nhân tạo, Bộ KH&CN) đang hoạt động. Muốn khai báo phân loại thì phải có tài khoản đã được Cục duyệt. Chưa có công cụ phân loại tự động mở công khai. Theo mục Câu hỏi thường gặp của cổng, nhà cung cấp tự phân loại và chịu trách nhiệm trước pháp luật. Hệ thống rủi ro trung bình hoặc cao phải lập hồ sơ thông báo cho Bộ KH&CN qua cổng. Mục "Hệ thống trí tuệ nhân tạo" công khai các hệ thống đã được duyệt công bố (ảnh chụp ngày 06/12/2026):
 
+![Trang chủ cổng: biểu mẫu khai báo phân loại rủi ro cho cá nhân và tổ chức](../assets/cong-ai/cong-ai-trang-chu.jpg)
+
 | Hệ thống đã công bố | Mức trên cổng | Câu hỏi cho nhóm |
 |---|---|---|
 | Aha AI Studio (Ahamove): tạo ảnh và video quảng cáo bằng AI | `TRUNG_BINH` | Khớp dòng nào trong bảng trên? So với A06, A13 của CaseCo |
