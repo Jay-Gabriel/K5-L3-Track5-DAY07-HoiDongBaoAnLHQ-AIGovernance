@@ -1,0 +1,16 @@
+cot,mo_ta
+ma_ho_so,Mã hồ sơ
+nguon,Nguồn dữ liệu (xem nguon-du-lieu.csv)
+nam,Năm nộp hồ sơ
+ho_ten,Họ tên ứng viên
+tuoi,Tuổi lúc nộp
+gioi_tinh,Giới tính khai báo
+khu_vuc,"Nơi cư trú: nội thành, ngoại thành, tỉnh lân cận"
+thiet_bi,Loại điện thoại dùng để nộp hồ sơ
+loai_xe,Loại xe đăng ký
+nam_kinh_nghiem,"Số năm kinh nghiệm lái xe (tự khai, có thể trống)"
+so_vi_pham,Số lần vi phạm giao thông bị xử phạt trong 3 năm
+diem_bai_test,"Điểm bài kiểm tra kỹ năng và luật, 0–100"
+hon_nhan,Tình trạng hôn nhân tự khai
+ket_qua,Nhãn: quyết định duyệt hay từ chối
+phan_doi_huan_luyen,Ứng viên đã phản đối dùng hồ sơ của mình để huấn luyện mô hình

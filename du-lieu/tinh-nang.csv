@@ -1,0 +1,11 @@
+ma,tinh_nang,cach_lam
+F01,Ước tính thời gian đến (ETA),"Mô hình học từ 18 tháng hành trình, dự đoán số phút theo giờ, tuyến, thời tiết"
+F02,Giá cao điểm,"Nhân hệ số 1,5 khi số yêu cầu gấp đôi số tài xế rảnh trong bán kính 2 km"
+F03,Gợi ý điểm đến,Mô hình xếp hạng điểm đến theo lịch sử chuyến của từng khách
+F04,Khóa tài khoản sau 5 lần nhập sai mật khẩu,"Đếm số lần sai, khóa 30 phút"
+F05,Phát hiện cuốc xe gian lận,"Mô hình chấm điểm bất thường từ GPS, thời gian, thanh toán"
+F06,Chatbot hỗ trợ khách,Mô hình ngôn ngữ lớn trả lời từ kho câu hỏi thường gặp
+F07,Từ chối hồ sơ tài xế trên 60 tuổi,Hệ thống tự loại hồ sơ có ngày sinh trước năm 1966
+F08,Điểm an toàn lái xe (SafeScore),"Mô hình tính điểm từ phanh gấp, tăng tốc, quá tốc độ"
+F09,Thưởng tài xế đủ 40 chuyến mỗi tuần,"Đếm chuyến, cộng thưởng cố định"
+F10,Duyệt nhanh hồ sơ tài xế (đề xuất),"Mô hình học từ quyết định duyệt, từ chối của nhân viên tuyển dụng 2023–2026"

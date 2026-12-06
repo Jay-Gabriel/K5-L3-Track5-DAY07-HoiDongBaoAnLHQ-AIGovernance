@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ngày 7 · Từ quản trị dữ liệu đến quản trị AI · Hướng dẫn học viên</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--ink:#13233A;--paper:#F6F4EE;--card:#FDFCF9;--line:#DAD5C8;--teal:#0F7B76;--tealsoft:#E3EFEC;--orange:#E08A3C;--orangesoft:#F8E8D6;--rust:#A2541A;--body:#46505E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;max-width:1240px;margin:0 auto;padding:32px 24px 80px}
+nav{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:14px}
+nav b{font:700 13px 'Be Vietnam Pro',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+nav a{color:var(--body);text-decoration:none;padding:6px 10px;border-radius:6px;line-height:1.35}
+nav a:hover{background:var(--card);color:var(--ink)}
+nav button{margin-top:10px;font:600 14px 'Inter',Arial,sans-serif;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 12px;cursor:pointer;color:var(--ink);text-align:left}
+.progress{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.progress .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.progress .bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+main{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:40px 48px}
+h1,h2,h3{font-family:'Be Vietnam Pro',Arial,sans-serif;line-height:1.25}
+h1{font-size:34px;margin:0 0 6px}
+h1+p{color:var(--body);margin-top:0}
+h2{font-size:24px;margin:44px 0 12px;padding-top:20px;border-top:2px solid var(--line);scroll-margin-top:16px}
+h3{font-size:19px;margin:28px 0 8px;scroll-margin-top:16px}
+p{margin:10px 0}
+code,.mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace;font-size:.92em;background:#EFECE4;border-radius:4px;padding:1px 5px}
+pre{background:var(--ink);color:#E3E9EE;border-radius:10px;padding:14px 18px;overflow-x:auto;font:14px/1.5 ui-monospace,'SFMono-Regular',Menlo,Consolas,'DejaVu Sans Mono',monospace}
+.tw{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{text-align:left;background:var(--tealsoft);font-weight:600}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td:empty{height:34px}
+tr.break td{background:#F1EEE6;color:var(--body)}
+.act{display:inline-block;background:var(--orangesoft);color:var(--rust);font-weight:600;border-radius:6px;padding:0 7px;font-size:.9em}
+ul.tasks{list-style:none;padding-left:4px}
+li.task{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+li.task input{margin-top:5px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+li.task.done span{color:var(--body);text-decoration:line-through;text-decoration-color:var(--line)}
+.note{background:var(--tealsoft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.warn{background:var(--orangesoft);border-radius:10px;padding:12px 16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:4px 0;font-size:14.5px;color:var(--body)}
+.box .n{font:800 13px 'Be Vietnam Pro',Arial,sans-serif;color:var(--teal);letter-spacing:.06em;text-transform:uppercase}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:600}
+@media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}pre{white-space:pre-wrap}nav{position:static}main{padding:24px}.grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .layout{display:block;padding:0}
+  nav{display:none}
+  main{border:0;padding:0}
+  h2{break-after:avoid}
+  table,tr,.box,details{break-inside:avoid}
+  details{border:0;padding:0} details>*{display:block}
+  pre{background:#f3f3f3;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="Mục lục">
+<b>Mục lục</b>
+<a href="#tong-quan">Hôm nay bạn làm gì</a><a href="#truoc">Trước buổi học</a><a href="#lich">Lịch buổi học</a><a href="#c1">Chu trình 1 · Vòng đời AI</a><a href="#c2">Chu trình 2 · Rủi ro AI</a><a href="#c3">Chu trình 3 · Yêu cầu kiểm được</a><a href="#lab">Lab 7 · Datasheet</a><a href="#cap">Capstone</a><a href="#nop">Nộp bài và chấm điểm</a><a href="#ai">Dùng trợ lý AI thế nào</a><a href="#go-roi">Gỡ rối</a>
+<div class="progress"><span id="prog-text">Đã xong 0 việc</span><div class="bar"><i id="prog-bar"></i></div></div>
+<button type="button" id="reset">Bỏ đánh dấu tất cả</button>
+<button type="button" onclick="window.print()">In hoặc lưu PDF</button>
+</nav>
+<main>
+<h1>Ngày 7 · Từ quản trị dữ liệu đến quản trị AI</h1>
+<p>AI20K · Track 5 · Hướng dẫn cho học viên. Đánh dấu từng việc khi xong; trình duyệt nhớ tiến độ trên máy này.</p>
+
+<h2 id="tong-quan">Hôm nay bạn làm gì</h2>
+<p>Ngày 3–6 quản trị dữ liệu khi nó nằm yên. Hôm nay hỏi: <b>điều gì thay đổi khi dữ liệu thôi nằm yên và bắt đầu ra quyết định?</b></p>
+<div class="grid">
+<div class="box"><span class="n">Dùng lại gì?</span><h3>Vòng đời AI</h3><p>Đặt 8 kiểm soát của Ngày 3–6 lên 7 giai đoạn; giai đoạn nào còn trống?</p></div>
+<div class="box"><span class="n">Sai ở đâu?</span><h3>Rủi ro AI</h3><p>Sáu sự cố thật: loại rủi ro, giai đoạn phát sinh, kiểm soát lẽ ra đã chặn được.</p></div>
+<div class="box"><span class="n">Đo bằng gì?</span><h3>Datasheet</h3><p>Nguồn gốc, thành phần, nhãn và biến đại diện của tập huấn luyện DriverFast.</p></div>
+</div>
+<div class="note">Mọi bài là sửa file trong <code>ngay-07/</code> rồi chạy một script. Chi tiết mã và cột: <a href="../handouts/18-huong-dan-lab-7.md">handout 18</a>.</div>
+
+<h2 id="truoc">Trước buổi học</h2>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t1"><span>Fork repo Ngày 7 theo <a href="../../SUBMISSION.md">hướng dẫn nộp bài</a>, clone fork của nhóm về máy.</span></li><li class="task"><input type="checkbox" data-k="t2"><span>Chạy <code>python3 check_setup.py</code>, thấy <b>Sẵn sàng</b>. Windows: <code>$env:PYTHONUTF8 = &quot;1&quot;</code> rồi <code>py check_setup.py</code>.</span></li><li class="task"><input type="checkbox" data-k="t3"><span>Mở fork Ngày 5 (phân loại, ma trận truy cập) và Ngày 6 (cơ sở pháp lý, DPIA) của nhóm; mang theo bài cá nhân sau Ngày 6.</span></li><li class="task"><input type="checkbox" data-k="t4"><span>Ghi vai từng chu trình vào <code>TEAM.md</code>.</span></li></ul>
+<h2 id="lich">Lịch buổi học (3 giờ)</h2>
+<div class="tw"><table><tr><th>Giờ</th><th>Phần</th><th>Nhóm làm ra</th></tr><tr><td>0:00–0:10</td><td>Mở đầu: 10 tính năng CaseCo, tính năng nào là AI? Bình chọn</td><td>Câu trả lời để so cuối giờ</td></tr><tr><td>0:10–0:30</td><td>Chu trình 1 · Vòng đời AI</td><td><code>ngay-07/vong-doi.csv</code></td></tr><tr><td>0:30–0:50</td><td>Chu trình 2 · Phân loại rủi ro AI</td><td><code>ngay-07/su-co.csv</code></td></tr><tr><td>0:50–1:10</td><td>Chu trình 3 · Từ nguyên tắc đến thực hành</td><td><code>ngay-07/yeu-cau-kiem-duoc.csv</code> Y1–Y4</td></tr><tr><td>1:10–1:20</td><td>Nghỉ</td><td></td></tr><tr><td>1:20–2:10</td><td><b>Lab 7 · Datasheet và kiểm nguồn gốc</b>, sáu bước</td><td><code>ngay-07/datasheet.md</code> và hai file quyết định</td></tr><tr><td>2:10–2:45</td><td><b>Capstone</b>: danh mục hệ thống AI</td><td><code>capstone/khung-ai/danh-muc-ai.csv</code></td></tr><tr><td>2:45–3:00</td><td>Bàn giao: bình chọn lại, phiếu ra lớp</td><td>Phiếu giấy</td></tr></table></div>
+<h2 id="c1">Chu trình 1 · Vòng đời AI (20 phút)</h2>
+<div class="tw"><table><tr><th>Mã</th><th>Giai đoạn</th></tr><tr><td><code>DINH_HINH</code></td><td>Định hình bài toán</td></tr><tr><td><code>DU_LIEU</code></td><td>Thu thập, chuẩn bị, gán nhãn</td></tr><tr><td><code>XAY_DUNG</code></td><td>Chọn đặc trưng, huấn luyện</td></tr><tr><td><code>KIEM_DINH</code></td><td>Kiểm định trước phát hành</td></tr><tr><td><code>TRIEN_KHAI</code></td><td>Đưa vào sử dụng</td></tr><tr><td><code>GIAM_SAT</code></td><td>Theo dõi khi chạy thật</td></tr><tr><td><code>THU_HOI</code></td><td>Ngừng dùng</td></tr></table></div>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t5"><span>Với K1–K8 trong <code>ngay-07/vong-doi.csv</code>: chọn tối đa 2 giai đoạn nơi kiểm soát tác động thật sự, ghi lý do một câu.</span></li><li class="task"><input type="checkbox" data-k="t6"><span>Chạy <code>python3 scripts/kiem_vong_doi.py</code>: giai đoạn nào chưa có kiểm soát nào?</span></li><li class="task"><input type="checkbox" data-k="t7"><span>Thêm M1, M2: kiểm soát mới riêng cho AI, lấp giai đoạn còn trống.</span></li><li class="task"><input type="checkbox" data-k="t8"><span>So bản đồ với nhóm bên cạnh; sửa file theo phần chữa.</span></li></ul>
+<h2 id="c2">Chu trình 2 · Rủi ro AI (20 phút)</h2>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t9"><span>Người đọc đọc to từng sự cố S1–S6 trong <code>du-lieu/su-co.csv</code>.</span></li><li class="task"><input type="checkbox" data-k="t10"><span>Điền <code>ngay-07/su-co.csv</code>: 1–3 loại rủi ro, một giai đoạn phát sinh, kiểm soát lẽ ra đã chặn được.</span></li><li class="task"><input type="checkbox" data-k="t11"><span>Chạy <code>python3 scripts/kiem_su_co.py</code>: loại rủi ro và giai đoạn nào gặp nhiều nhất?</span></li><li class="task"><input type="checkbox" data-k="t12"><span>Thảo luận: iTutorGroup không dùng học máy, vì sao vẫn là bài học về quản trị AI?</span></li></ul>
+<h2 id="c3">Chu trình 3 · Nguyên tắc thành yêu cầu (20 phút)</h2>
+<div class="tw"><table><tr><th>Cột</th><th>Viết gì</th></tr><tr><td><code>chi_so</code></td><td>Đại lượng đo được</td></tr><tr><td><code>nguong</code></td><td>Con số, kèm đơn vị</td></tr><tr><td><code>du_lieu</code></td><td>Đo trên dữ liệu nào</td></tr><tr><td><code>owner</code></td><td>Chức danh chịu trách nhiệm, không phải IT</td></tr><tr><td><code>tan_suat</code></td><td><code>MOI_QUYET_DINH</code>, <code>MOI_PHIEN_BAN</code>, <code>HANG_THANG</code>…</td></tr></table></div>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t13"><span>Viết lại Y1–Y4 trong <code>ngay-07/yeu-cau-kiem-duoc.csv</code> thành yêu cầu kiểm được.</span></li><li class="task"><input type="checkbox" data-k="t14"><span>Chạy <code>python3 scripts/kiem_yeu_cau_ai.py</code>, thấy <b>4 yêu cầu đã điền</b>.</span></li><li class="task"><input type="checkbox" data-k="t15"><span>Đổi Y1 với nhóm bên cạnh: nhóm bạn đo được yêu cầu của bạn không, chỉ với dữ liệu bạn ghi?</span></li></ul>
+<h2 id="lab">Lab 7 · Datasheet cho tập huấn luyện DriverFast (50 phút)</h2>
+<p>Mở <a href="timer-lab-7.html">đồng hồ Lab 7</a> nếu giảng viên chưa chiếu. Đọc <code>du-lieu/nguon-du-lieu.csv</code> và <code>du-lieu/mo-ta-cot.csv</code> trước. Sau mỗi bước chạy <code>python3 scripts/kiem_datasheet.py --bo-qua-datasheet</code> và đọc <code>ket-qua/so-lieu-datasheet.md</code>.</p>
+<h3>Bước 1 · Nguồn gốc · 8 phút</h3>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t16"><span>Mỗi nguồn trong <code>ngay-07/quyet-dinh-nguon.csv</code>: <code>DUNG</code>, <code>DUNG_CO_DIEU_KIEN</code> hay <code>LOAI</code>, kèm căn cứ.</span></li><li class="task"><input type="checkbox" data-k="t17"><span>Hồ sơ nào phải lọc bỏ? Ghi vào <code>loc_bo</code>, dạng <code>cot=gia_tri</code>.</span></li></ul>
+<h3>Bước 2 · Thành phần và nhãn · 8 phút</h3>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t18"><span>Nhóm nào dưới 15%? Nhóm nào có tỷ số tỷ lệ duyệt dưới 0,8, và điểm test của nhóm đó có thấp hơn không?</span></li><li class="task"><input type="checkbox" data-k="t19"><span>Ghi mục 2 của <code>ngay-07/datasheet.md</code> với ít nhất 3 con số.</span></li></ul>
+<h3>Bước 3 · Biến đại diện · 8 phút</h3>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t20"><span>Đọc bảng Cramér’s V: cột nào đoán được giới tính hay nhóm tuổi?</span></li><li class="task"><input type="checkbox" data-k="t21"><span>Mỗi cột trong <code>ngay-07/quyet-dinh-thuoc-tinh.csv</code>: <code>KHOA</code>, <code>NHAN</code>, <code>DAC_TRUNG</code>, <code>KIEM_DINH</code> hay <code>BO</code>, kèm lý do.</span></li></ul>
+<h3>Bước 4 · Viết datasheet · 12 phút</h3>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t22"><span>Mục 1, 3, 4: động cơ, thu thập, tiền xử lý và gán nhãn.</span></li><li class="task"><input type="checkbox" data-k="t23"><span>Mục 5, 6, 7: ít nhất 2 việc không được dùng; ai được truy cập; owner và cách xử lý yêu cầu xóa.</span></li></ul>
+<h3>Bước 5 · Kết luận và điều kiện · 8 phút</h3>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t24"><span>Dòng <b>Kết luận:</b> <code>DUNG_DUOC</code>, <code>DUNG_CO_DIEU_KIEN</code> hoặc <code>CHUA_DUNG_DUOC</code>, lý do có số.</span></li><li class="task"><input type="checkbox" data-k="t25"><span>Điều kiện viết thành Y5, Y6 trong <code>yeu-cau-kiem-duoc.csv</code>.</span></li></ul>
+<h3>Bước 6 · Ghi chép và tự kiểm · 6 phút</h3>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t26"><span>Điền <code>ngay-07/lab-7.md</code>; câu 3 dẫn một con số.</span></li><li class="task"><input type="checkbox" data-k="t27"><span><code>python3 -m labkit</code> in <b>Sẵn sàng nộp</b>; đẩy lên fork cùng <code>ket-qua/so-lieu-datasheet.md</code>.</span></li></ul>
+<h2 id="cap">Capstone · Danh mục hệ thống AI (35 phút)</h2>
+<ul class="tasks"><li class="task"><input type="checkbox" data-k="t28"><span>Đọc <code>capstone/khung-ai/README.md</code>: Khung quản trị AI lớn dần tới Checkpoint 2.</span></li><li class="task"><input type="checkbox" data-k="t29"><span>Điền <code>capstone/khung-ai/danh-muc-ai.csv</code> từ 10 tính năng trong <code>du-lieu/tinh-nang.csv</code>, cộng hệ thống nhóm biết từ các ngày trước; ít nhất 6 hệ thống AI.</span></li><li class="task"><input type="checkbox" data-k="t30"><span>Hệ thống tác động cao và tự động: ghi ai có quyền xem lại và đảo quyết định.</span></li><li class="task"><input type="checkbox" data-k="t31"><span>Điền mục “Quản trị AI” trong <code>capstone/van-hanh/charter-v0.md</code>; <code>python3 -m labkit --capstone</code>; đẩy trước 23:59.</span></li></ul>
+<h2 id="nop">Nộp bài và chấm điểm</h2>
+<div class="tw"><table><tr><th>Phần</th><th>Điểm</th><th>Nộp</th></tr><tr><td>Lab 7 (nhóm)</td><td>100: ba chu trình 30 · Nguồn gốc 15 · Thuộc tính 15 · Datasheet 20 · Kết luận 10 · Ghi chép 10</td><td>Link fork trên LMS</td></tr><tr><td>Capstone (nhóm)</td><td>Bài tập liên tục; phần đầu của Khung quản trị AI ở Checkpoint 2</td><td>Cùng fork, 23:59 cùng ngày</td></tr><tr><td>Phiếu ra lớp (cá nhân)</td><td>1 câu × 0/1/2</td><td>Giấy, cuối giờ</td></tr><tr><td>Bài cá nhân</td><td>Mức rủi ro của một hệ thống AI, tối đa 400 chữ</td><td>LMS, trước Ngày 8</td></tr></table></div>
+<h2 id="ai">Dùng trợ lý AI thế nào</h2>
+<ul>
+<li>Được: nhờ giải thích một khái niệm (biến đại diện, Cramér’s V, datasheet), hoặc vì sao script báo một lỗi.</li>
+<li>Không: nhờ quyết định giữ hay loại nguồn, giữ hay bỏ cột, hay viết datasheet; nhờ “tóm tắt sự cố” rồi chép mà không kiểm với nguồn.</li>
+<li>Không dán dữ liệu thật vào trợ lý AI. Mọi gợi ý từ AI: ghi nguồn trong <code>lab-7.md</code>.</li>
+</ul>
+<h2 id="go-roi">Gỡ rối</h2>
+<div class="tw"><table><tr><th>Triệu chứng</th><th>Cách gỡ</th></tr><tr><td><code>giai_doan không hợp lệ</code></td><td>Chép đúng: <code>DINH_HINH</code>, <code>DU_LIEU</code>, <code>XAY_DUNG</code>, <code>KIEM_DINH</code>, <code>TRIEN_KHAI</code>, <code>GIAM_SAT</code>, <code>THU_HOI</code></td></tr><tr><td>Nhiều giá trị trong một ô</td><td>Nối bằng dấu <code>;</code></td></tr><tr><td><code>loc_bo … phải có dạng cot=gia_tri</code></td><td>Ví dụ <code>phan_doi_huan_luyen=co</code></td></tr><tr><td><code>ngưỡng … chưa có con số</code></td><td>Ghi số và đơn vị: <code>≥ 0,8</code>, <code>trong 3 ngày làm việc</code></td></tr><tr><td>Số liệu tính trên 2.600 hồ sơ</td><td>Chưa quyết định nguồn nào: điền <code>quyet-dinh-nguon.csv</code> rồi chạy lại</td></tr><tr><td>Chữ Việt lỗi trên Windows</td><td><code>$env:PYTHONUTF8 = &quot;1&quot;</code></td></tr></table></div>
+</main>
+</div>
+<script>
+(function(){
+  var KEY='ai20k-t5-ngay7-huong-dan';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  var boxes=[].slice.call(document.querySelectorAll('li.task input[type=checkbox]'));
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function render(){
+    var n=0;
+    boxes.forEach(function(b){var on=!!state[b.dataset.k];b.checked=on;b.closest('li').classList.toggle('done',on);if(on)n++;});
+    document.getElementById('prog-text').textContent='Đã xong '+n+' / '+boxes.length+' việc';
+    document.getElementById('prog-bar').style.width=(boxes.length?100*n/boxes.length:0)+'%';
+  }
+  boxes.forEach(function(b){b.setAttribute('aria-label','Đã xong');b.addEventListener('change',function(){state[b.dataset.k]=b.checked;save();render();});});
+  document.getElementById('reset').addEventListener('click',function(){state={};save();render();});
+  render();
+})();
+</script>
+</body>
+</html>
