@@ -51,25 +51,28 @@ py check_setup.py
 ```mermaid
 flowchart LR
     M["0:00 Mở đầu<br/>đâu là AI?"] --> C1["0:10 Chu trình 1<br/>vòng đời AI"]
-    C1 --> C2["0:30 Chu trình 2<br/>rủi ro AI"]
-    C2 --> C3["0:50 Chu trình 3<br/>nguyên tắc → yêu cầu"]
-    C3 --> L["1:20 Lab 7<br/>datasheet, 50 phút"]
-    L --> K["2:10 Capstone<br/>danh mục AI"]
-    K --> B["2:45 Bàn giao<br/>phiếu ra lớp"]
+    C1 --> C2["0:28 Chu trình 2<br/>rủi ro AI, NIST, Luật 134"]
+    C2 --> C3["0:46 Chu trình 3<br/>nguyên tắc → yêu cầu"]
+    C3 --> L["1:12 Lab A<br/>datasheet, 48 phút"]
+    L --> LB["2:00 Lab B<br/>danh mục, luật, risk register"]
+    LB --> B["2:45 Bàn giao<br/>phiếu ra lớp"]
 ```
 
 | Giờ | Phần | Nhóm làm ra |
 |---|---|---|
-| 0:00–0:10 | Mở đầu: 10 tính năng của CaseCo, tính năng nào là AI? Bình chọn "Quản trị AI là lĩnh vực mới, thay cho quản trị dữ liệu" | Câu trả lời để so lúc cuối giờ |
-| 0:10–0:30 | Chu trình 1 · Vòng đời AI: đặt 8 kiểm soát của Ngày 3–6 lên 7 giai đoạn, thêm kiểm soát cho chỗ trống | [`ngay-07/vong-doi.csv`](ngay-07/vong-doi.csv) |
-| 0:30–0:50 | Chu trình 2 · Phân loại rủi ro AI: 6 sự cố thật, loại rủi ro, giai đoạn phát sinh | [`ngay-07/su-co.csv`](ngay-07/su-co.csv) |
-| 0:50–1:10 | Chu trình 3 · Từ nguyên tắc đến thực hành: 4 câu mơ hồ thành 4 yêu cầu kiểm được | [`ngay-07/yeu-cau-kiem-duoc.csv`](ngay-07/yeu-cau-kiem-duoc.csv) (Y1–Y4) |
-| 1:10–1:20 | Nghỉ | |
-| 1:20–2:10 | **Lab 7 · Datasheet và kiểm nguồn gốc** cho tập huấn luyện DriverFast (sáu bước, bảng dưới) | [`ngay-07/datasheet.md`](ngay-07/datasheet.md) và hai file quyết định |
-| 2:10–2:45 | **Capstone**: danh mục hệ thống AI của CaseCo; mục Ngày 7 của Charter | [`capstone/khung-ai/danh-muc-ai.csv`](capstone/khung-ai/danh-muc-ai.csv), [`capstone/van-hanh/charter-v0.md`](capstone/van-hanh/charter-v0.md) |
-| 2:45–3:00 | Bàn giao: bình chọn lại, phiếu ra lớp | Phiếu giấy |
+| 0:00–0:10 | Mở đầu: 10 tính năng của CaseCo, tính năng nào là AI? | Câu trả lời để so lúc cuối giờ |
+| 0:10–0:28 | Chu trình 1 · Vòng đời AI: đặt 8 kiểm soát của Ngày 3–6 lên 7 giai đoạn | [`ngay-07/vong-doi.csv`](ngay-07/vong-doi.csv) |
+| 0:28–0:46 | Chu trình 2 · Rủi ro AI: 6 sự cố thật, loại rủi ro, nhóm NIST, mức theo Luật 134 | [`ngay-07/su-co.csv`](ngay-07/su-co.csv) |
+| 0:46–1:04 | Chu trình 3 · Từ nguyên tắc đến 4 yêu cầu kiểm được | [`ngay-07/yeu-cau-kiem-duoc.csv`](ngay-07/yeu-cau-kiem-duoc.csv) (Y1–Y4) |
+| 1:04–1:12 | Nghỉ | |
+| 1:12–2:00 | **Lab A · Datasheet và kiểm nguồn gốc** cho DriverFast (bước 1–6) | [`ngay-07/datasheet.md`](ngay-07/datasheet.md) và hai file quyết định |
+| 2:00–2:38 | **Lab B · Danh mục AI, phân loại theo luật, risk register** (bước 7–9) | `danh-muc-ai.csv`, `khao-sat-phan-loai.csv`, `risk-register.csv` |
+| 2:38–2:45 | Ghi chép, `python3 -m labkit` | [`ngay-07/lab-7.md`](ngay-07/lab-7.md) |
+| 2:45–3:00 | Bàn giao: phiếu ra lớp | Phiếu giấy |
 
-## Lab 7 · Datasheet cho tập huấn luyện DriverFast (50 phút)
+Mục "Quản trị AI" của Charter làm ở nhà (handout 19).
+
+## Lab A · Datasheet cho tập huấn luyện DriverFast (48 phút)
 
 CaseCo muốn huấn luyện **DriverFast** từ quyết định duyệt, từ chối của nhân viên tuyển dụng, để rút thời gian duyệt hồ sơ tài xế từ 5 ngày xuống 1 ngày. Có 2.600 hồ sơ từ bốn nguồn. Đọc [`du-lieu/nguon-du-lieu.csv`](du-lieu/nguon-du-lieu.csv) và [`du-lieu/mo-ta-cot.csv`](du-lieu/mo-ta-cot.csv), rồi chạy `python3 scripts/kiem_datasheet.py --bo-qua-datasheet` sau mỗi bước. Script ghi số liệu vào `ket-qua/so-lieu-datasheet.md`.
 
@@ -80,9 +83,21 @@ CaseCo muốn huấn luyện **DriverFast** từ quyết định duyệt, từ c
 | 16–24′ | 3 · Biến đại diện: mỗi cột làm đặc trưng, giữ để kiểm định hay bỏ | `ngay-07/quyet-dinh-thuoc-tinh.csv` |
 | 24–36′ | 4 · Viết datasheet: động cơ, thu thập, gán nhãn, mục đích, phân phối, bảo trì | `ngay-07/datasheet.md` mục 1, 3–7 |
 | 36–44′ | 5 · Kết luận và điều kiện: dùng được không; điều kiện viết thành yêu cầu kiểm được | `datasheet.md` dòng Kết luận; `yeu-cau-kiem-duoc.csv` Y5, Y6 |
-| 44–50′ | 6 · Ghi chép và tự kiểm | `ngay-07/lab-7.md`, `python3 -m labkit` |
+| 44–48′ | 6 · Tự kiểm | `python3 -m labkit` (Lab B chưa làm thì còn `✗` ở ba file Lab B) |
 
 Máy **tính số, không ra quyết định**: nó cho biết tỷ lệ duyệt theo nhóm, độ liên kết giữa các cột, nhãn của nguồn nào gần như ngẫu nhiên. Dùng hay loại một nguồn, giữ hay bỏ một cột là phán đoán của nhóm, giảng viên chấm như một hội đồng duyệt mô hình.
+
+## Lab B · Từ một mô hình đến cả danh mục AI (38 phút)
+
+DriverFast chỉ là một trong nhiều hệ thống AI của CaseCo. Ba bước sau đặt nó vào danh mục, xếp mức theo **Luật Trí tuệ nhân tạo 134/2025/QH15** và ghi rủi ro có bằng chứng.
+
+| Giờ | Bước | File | Tự kiểm |
+|---|---|---|---|
+| 0–10′ | 7 · Khảo sát 14 phản hồi: dòng nào là hệ thống đã có, shadow AI, trùng hay còn tranh luận | `ngay-07/khao-sat-phan-loai.csv`; thêm dòng shadow vào `capstone/khung-ai/danh-muc-ai.csv` (`shadow_ai = CO`) | `python3 scripts/kiem_khao_sat.py` |
+| 10–20′ | 8 · Phân loại theo luật: đối chiếu Danh mục QĐ 33/2026 trước; CAO chỉ khi thuộc một mục của Danh mục, TRUNG_BINH nếu khách có thể không nhận ra mình đang gặp AI, còn lại THAP (NĐ 142/2026 Điều 6 khoản 3) | `danh-muc-ai.csv` cột `muc_rui_ro_luat`, `ly_do_phan_loai` | `python3 scripts/kiem_danh_muc_ai.py` |
+| 20–38′ | 9 · Risk register ≥ 8 rủi ro: có DriverFast (A10), một hệ thống khác có tác động CAO, một công cụ shadow; nhóm NIST, khả năng và tác động 1–5, bằng chứng có số, owner | `ngay-07/risk-register.csv` | `python3 scripts/kiem_risk_register.py` in bản đồ nhiệt 5×5 |
+
+Bằng chứng cho rủi ro của DriverFast lấy từ Lab A: tỷ số duyệt theo vùng, V của `ten_dem`, số hồ sơ còn lại. Thủ tướng đã ban hành danh mục hệ thống AI rủi ro cao (Điều 13 khoản 4) bằng **Quyết định 33/2026/QĐ-TTg**, hiệu lực 15/8/2026, gồm 6 lĩnh vực: giáo dục, dân tộc và tôn giáo, y tế, ngân hàng, tố tụng, giao thông vận tải. Theo **Nghị định 142/2026/NĐ-CP** Điều 6 khoản 3, chỉ hệ thống thuộc Danh mục mới là `CAO`; ngoài Danh mục là `TRUNG_BINH` (Điều 9 nghị định: có thể làm người dùng không nhận ra AI) hoặc `THAP`. Lý do phải nêu đã đối chiếu mục nào của Danh mục. Mức theo luật khác tác động nội bộ: hệ thống `THAP` theo luật vẫn có thể có `muc_tac_dong = CAO` và vẫn cần kiểm soát. Ngày 8 dùng kết quả này để quyết định kiểm soát.
 
 ## Luật chơi
 
@@ -97,8 +112,8 @@ Xem thêm [quy định khi làm bài](RULES.md).
 
 ## Chấm điểm
 
-- **Lab 7 (nhóm, 100 điểm):** ba chu trình 30 · Nguồn gốc 15 · Thuộc tính 15 · Datasheet 20 · Kết luận và điều kiện 10 · Ghi chép 10.
-- **Capstone (nhóm):** danh mục AI và mục Ngày 7 của Charter, chấm trong phần bài tập liên tục; là phần đầu của Khung quản trị AI ở Checkpoint 2 (Ngày 10).
+- **Lab 7 (nhóm, 100 điểm):** ba chu trình 22 · Lab A 50 (nguồn gốc 12, thuộc tính 12, datasheet 15, kết luận 6, ghi chép 5) · Lab B 28 (danh mục và shadow 8, phân loại theo luật 8, risk register 12).
+- **Capstone (nhóm):** mục "Quản trị AI" của Charter (làm ở nhà), chấm trong phần bài tập liên tục; danh mục AI của Lab B là phần đầu của Khung quản trị AI ở Checkpoint 2 (Ngày 10).
 - **Phiếu ra lớp (cá nhân, trên giấy):** một câu, 0/1/2.
 - **Sau buổi (cá nhân, LMS):** [handout 19](docs/handouts/19-phieu-ra-lop-va-bai-ve-nha.md).
 
@@ -110,7 +125,7 @@ Nhóm làm trên **một fork chung** (tên theo mẫu `K5-L3-Track5-DAY07-TenNh
 
 ```bash
 python3 -m labkit              # mốc cuối Lab 7
-python3 -m labkit --capstone   # thêm danh mục AI và mục Ngày 7 của Charter
+python3 -m labkit --capstone   # mục Quản trị AI của Charter (bài về nhà)
 ```
 
 ## Bản đồ repo
@@ -123,7 +138,8 @@ RULES.md             quy định khi làm bài          check_setup.py     kiể
 docs/lab/            hướng dẫn học viên và đồng hồ Lab 7 (mở bằng trình duyệt)
 docs/handouts/       hướng dẫn Lab 7, phiếu ra lớp và bài về nhà
 du-lieu/             10 tính năng, 8 kiểm soát Ngày 3–6, 6 sự cố, 4 nguồn và 2.600 hồ sơ tài xế, mô tả cột
-ngay-07/             vong-doi.csv, su-co.csv, yeu-cau-kiem-duoc.csv, quyet-dinh-nguon.csv, quyet-dinh-thuoc-tinh.csv, datasheet.md, lab-7.md
+ngay-07/             vong-doi.csv, su-co.csv, yeu-cau-kiem-duoc.csv, quyet-dinh-nguon.csv, quyet-dinh-thuoc-tinh.csv, datasheet.md,
+                     khao-sat-phan-loai.csv, risk-register.csv, lab-7.md
 capstone/            khung-ai/danh-muc-ai.csv · van-hanh/charter-v0.md (mục Ngày 7)
 scripts/             kiem_vong_doi.py · kiem_su_co.py · kiem_yeu_cau_ai.py · kiem_datasheet.py · kiem_danh_muc_ai.py
 labkit/              python3 -m labkit [--capstone]

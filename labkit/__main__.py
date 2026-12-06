@@ -77,7 +77,7 @@ def main(argv=None):
             pass
     ap = argparse.ArgumentParser(prog="python3 -m labkit", description="Kiểm hình thức bài Lab Ngày 7.")
     ap.add_argument("path", nargs="?", default=".")
-    ap.add_argument("--capstone", action="store_true", help="kiểm thêm mục Ngày 7 của Charter và danh mục AI của nhóm")
+    ap.add_argument("--capstone", action="store_true", help="kiểm thêm mục Ngày 7 của Charter (bài về nhà)")
     a = ap.parse_args(argv)
     g = Path(a.path).resolve()
     k = KQ()
@@ -92,10 +92,15 @@ def main(argv=None):
         for d in out.splitlines():
             if d.startswith("! "):
                 k.canh_bao.append("datasheet: " + d[2:])
+        kiem_script(g, k, "kiem_danh_muc_ai.py", "danh-muc-ai.csv", "danh-muc-ai.csv: đủ hệ thống AI, có shadow AI và mức rủi ro theo Luật 134")
+        kiem_script(g, k, "kiem_khao_sat.py", "khao-sat-phan-loai.csv", "khao-sat-phan-loai.csv: đủ 14 dòng khảo sát đã phân loại")
+        out = kiem_script(g, k, "kiem_risk_register.py", "risk-register.csv", "risk-register.csv: đủ rủi ro, nhóm NIST, điểm 1–5, owner, bằng chứng")
+        for d in out.splitlines():
+            if d.startswith("! "):
+                k.canh_bao.append("risk-register: " + d[2:])
         kiem_trong(g, k, "ngay-07/lab-7.md")
         if a.capstone:
             kiem_charter(g, k)
-            kiem_script(g, k, "kiem_danh_muc_ai.py", "danh-muc-ai.csv", "danh-muc-ai.csv: đủ hệ thống AI, giá trị hợp lệ")
     except (OSError, UnicodeError, subprocess.TimeoutExpired) as e:
         k.loi.append(f"Không chạy được bước kiểm tra: {e}")
     for s in k.dat:

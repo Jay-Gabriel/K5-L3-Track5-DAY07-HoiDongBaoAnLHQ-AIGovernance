@@ -122,7 +122,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
 <main>
   <section class="left">
     <div class="big">
-      <span class="label" id="label">Bước 1 / 6</span>
+      <span class="label" id="label">Bước 1 / 10</span>
       <h2 id="title">…</h2>
       <span class="slot" id="slot">…</span>
       <div class="time" id="time" aria-live="off">12:00</div>
@@ -181,7 +181,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
   <h3>Số phút mỗi bước</h3>
   <div id="durs"></div>
   <label><span>Tự sang bước sau khi hết giờ</span><input type="checkbox" id="auto"></label>
-  <label><span>Giờ buổi học lúc bắt đầu Lab 7</span><input type="text" id="base" value="1:20" style="width:90px;font:600 17px Inter,Arial,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px"></label>
+  <label><span>Giờ buổi học lúc bắt đầu Lab 7</span><input type="text" id="base" value="1:12" style="width:90px;font:600 17px Inter,Arial,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px"></label>
   <div class="row"><button id="dlgDefault">Mặc định 8 · 8 · 8 · 12 · 8 · 6</button><button id="dlgClose" class="primary">Xong</button></div>
 </dialog>
 
@@ -245,9 +245,52 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
         "Kết luận khớp số liệu nhóm đã ghi.",
         "<code>kiem_yeu_cau_ai.py</code> in <b>6 yêu cầu đã điền</b>."
       ] },
-    { title: "Ghi chép và tự kiểm", min: 6,
+    { title: "Tự kiểm Lab A", min: 4,
       todo: [
-        "Trả lời ba câu trong <code>ngay-07/lab-7.md</code>, câu 3 có một con số.",
+        "Chạy <code>python3 -m labkit</code>. Ba file Lab B còn <b>✗</b> là bình thường.",
+        "Không còn <b>✗</b> ở vòng đời, sự cố, yêu cầu, datasheet."
+      ],
+      out: "Không ghi file mới.",
+      checks: [
+        "Phần Lab A trong labkit không còn <b>✗</b>.",
+        "Có <code>ket-qua/so-lieu-datasheet.md</code>."
+      ] },
+    { title: "Lab B · Khảo sát và shadow AI", min: 10,
+      todo: [
+        "Đọc <code>du-lieu/khao-sat-ai.csv</code> (14 phản hồi).",
+        "Mỗi dòng: <code>CHINH_THUC</code>, <code>SHADOW</code>, <code>TRUNG_LAP</code> hay <code>TRANH_LUAN</code>. Cùng công cụ khác phòng ban không phải trùng.",
+        "Thêm mỗi công cụ shadow vào <code>danh-muc-ai.csv</code> với <code>shadow_ai = CO</code>."
+      ],
+      out: "Ghi vào: <code>ngay-07/khao-sat-phan-loai.csv</code>, <code>capstone/khung-ai/danh-muc-ai.csv</code>.",
+      checks: [
+        "<code>kiem_khao_sat.py</code> không còn <b>✗</b>.",
+        "Mỗi dòng SHADOW có mã trong danh mục."
+      ] },
+    { title: "Lab B · Phân loại theo Luật 134", min: 10,
+      todo: [
+        "Mỗi hệ thống AI: <code>CAO</code>, <code>TRUNG_BINH</code> hay <code>THAP</code> theo NĐ 142/2026 Điều 6 khoản 3.",
+        "Đối chiếu Danh mục QĐ 33/2026 trước: CAO chỉ khi thuộc một mục, ghi số mục.",
+        "Xếp CAO mà không chỉ ra mục của Danh mục là lỗi bị trừ điểm."
+      ],
+      out: "Ghi vào: cột <code>muc_rui_ro_luat</code>, <code>ly_do_phan_loai</code>.",
+      checks: [
+        "<code>kiem_danh_muc_ai.py</code> in <b>Theo Luật 134 và NĐ 142: CAO …</b>.",
+        "Không còn <b>✗</b>."
+      ] },
+    { title: "Lab B · Risk register", min: 18,
+      todo: [
+        "Ít nhất 8 rủi ro: DriverFast (A10), một hệ thống khác có tác động CAO, một công cụ shadow.",
+        "Mỗi rủi ro: nhóm NIST, khả năng và tác động 1–5, bằng chứng có số (lấy từ Lab A), kiểm soát, owner.",
+        "Chạy <code>kiem_risk_register.py</code>, đọc bản đồ nhiệt và ba rủi ro cao nhất."
+      ],
+      out: "Ghi vào: <code>ngay-07/risk-register.csv</code>.",
+      checks: [
+        "Không còn <b>✗</b>; rủi ro điểm ≥ 15 có kiểm soát cụ thể.",
+        "Owner là chức danh nghiệp vụ."
+      ] },
+    { title: "Ghi chép và nộp", min: 7,
+      todo: [
+        "Trả lời bốn câu trong <code>ngay-07/lab-7.md</code>, câu 3 có một con số.",
         "Chạy <code>python3 -m labkit</code>, đẩy lên fork."
       ],
       out: "Ghi vào: <code>ngay-07/lab-7.md</code>.",
@@ -256,8 +299,8 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
         "Fork có <code>ket-qua/so-lieu-datasheet.md</code>."
       ] }
   ];
-  var DEFAULT = [8, 8, 8, 12, 8, 6];
-  var KEY = "ai20k-t5-ngay7-timer-lab7";
+  var DEFAULT = [8, 8, 8, 12, 8, 4, 10, 10, 18, 7];
+  var KEY = "ai20k-t5-ngay7-timer-lab7-3h";
 
   var st = { i: 0, running: false, endAt: 0, remain: DEFAULT[0] * 60000, durs: DEFAULT.slice(), done: STAGES.map(function () { return false; }),
              checks: {}, sound: true, auto: false, base: "1:20", warned: false, rang: false, finished: false };

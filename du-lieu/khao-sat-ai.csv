@@ -1,0 +1,15 @@
+dong,phong_ban,cong_cu_ai,muc_dich,loai_du_lieu_dan_vao,tan_suat
+1,Công nghệ thông tin,Trợ lý lập trình dạng tiện ích trình duyệt,Gợi ý mã nguồn,"Đoạn mã nội bộ, đôi khi có chuỗi kết nối cơ sở dữ liệu",hằng ngày
+2,Vận hành tài xế,Điểm an toàn lái xe (SafeScore),Xếp hạng an toàn để xét thưởng,"Phanh gấp, tăng tốc, tốc độ theo mã tài xế",hằng ngày
+3,Tài chính,Bảng tính Excel có công thức hồi quy dự báo doanh thu,Dự báo doanh thu tháng,Số liệu doanh thu tổng hợp,hằng tháng
+4,Marketing,ChatMau (bản web miễn phí),Viết quảng cáo và tóm tắt phản hồi khách,Trích đoạn phản hồi khách kèm tên và số điện thoại,hằng ngày
+5,Chăm sóc khách hàng,Chatbot chăm sóc khách hàng,Soạn nhanh câu trả lời mẫu,Nội dung chat của khách,hằng ngày
+6,Tuyển dụng tài xế,Duyệt nhanh hồ sơ (DriverFast),Lọc hồ sơ ứng viên trước khi gọi phỏng vấn,"Hồ sơ ứng tuyển, điểm test, năm kinh nghiệm",hằng ngày
+7,Hỗ trợ tài xế,Chatbot CSKH,Trả lời tài xế hỏi về thu nhập,"Câu hỏi, mã tài xế",hằng ngày
+8,Quản lý rủi ro,Phát hiện cuốc xe gian lận,Xem danh sách cuốc bị tạm giữ tiền,"Điểm bất thường, mã tài xế",hằng ngày
+9,Vận hành tài xế,Hệ thống chấm điểm lái xe,Xem điểm theo ca và theo mã tài xế,"Điểm an toàn, mã tài xế",hằng ngày
+10,Vận hành vùng,Ước tính thời gian đến (ETA),Xem độ trễ ETA theo khu vực để báo cáo,Dữ liệu chuyến tổng hợp,hằng tuần
+11,Pháp chế,Trình dịch AI trực tuyến,Dịch hợp đồng với đối tác nước ngoài,Toàn văn hợp đồng có thông tin đối tác,hằng tuần
+12,Nhân sự,Ghi biên bản họp tự động (bản dùng thử),Ghi âm và tóm tắt cuộc họp,Ghi âm cuộc họp có thông tin nhân sự,hằng tuần
+13,Chăm sóc khách hàng,Chatbot CSKH,Trả lời khách tự động ngoài giờ,"Nội dung chat, số điện thoại khách",liên tục
+14,Sản phẩm khách hàng,Gợi ý điểm đến,Theo dõi tỷ lệ khách chọn gợi ý,Lịch sử chuyến tổng hợp,hằng tuần

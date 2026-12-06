@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Chu trình 2: gắn nhãn rủi ro và giai đoạn phát sinh cho 6 sự cố AI có thật.
 
-Đọc ngay-07/su-co.csv (ma, loai_rui_ro, giai_doan_goc, kiem_soat_le_ra). loai_rui_ro có thể nhiều giá trị, cách nhau bằng ";".
+Đọc ngay-07/su-co.csv (ma, loai_rui_ro, giai_doan_goc, kiem_soat_le_ra, nhom_nist, muc_luat_vn).
+loai_rui_ro và nhom_nist có thể nhiều giá trị, cách nhau bằng ";". muc_luat_vn: mức theo Điều 9 Luật 134/2025 nếu sự cố xảy ra ở Việt Nam.
 Cách dùng: python3 scripts/kiem_su_co.py [--file ĐƯỜNG_DẪN]"""
 import argparse
 import sys
 from collections import Counter
 
-from _chung import GIAI_DOAN, LOAI_RUI_RO, Bao, doc, tach, trong, utf8
+from _chung import GIAI_DOAN, LOAI_RUI_RO, MUC_LUAT, NHOM_NIST, Bao, doc, tach, trong, utf8
 
 
 def main():
@@ -40,6 +41,17 @@ def main():
             b.x(f"{m}: giai_doan_goc chỉ ghi một giá trị trong {', '.join(GIAI_DOAN)}")
         if trong(r.get("kiem_soat_le_ra")):
             b.x(f"{m}: chưa ghi kiem_soat_le_ra (kiểm soát nào lẽ ra đã chặn được)")
+        nist, luat = tach(r.get("nhom_nist")), r.get("muc_luat_vn", "")
+        if trong(r.get("nhom_nist")):
+            b.x(f"{m}: chưa gắn nhom_nist")
+        elif [x for x in nist if x not in NHOM_NIST]:
+            b.x(f"{m}: nhom_nist không hợp lệ; xem danh sách trong scripts/_chung.py (NHOM_NIST)")
+        elif any(not x.startswith("RMF_") for x in nist) and any(x.startswith("RMF_") for x in nist):
+            b.w(f"{m}: trộn nhóm AI 600-1 (AI tạo sinh) với đặc tính AI RMF; hệ thống này có tạo sinh nội dung không?")
+        if trong(luat):
+            b.x(f"{m}: chưa ghi muc_luat_vn")
+        elif luat not in MUC_LUAT:
+            b.x(f"{m}: muc_luat_vn phải là {', '.join(MUC_LUAT)}")
         dem_loai.update(x for x in loai if x in LOAI_RUI_RO)
         if gd in GIAI_DOAN:
             dem_gd[gd] += 1

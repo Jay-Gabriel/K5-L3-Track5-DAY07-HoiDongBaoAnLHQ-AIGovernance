@@ -34,6 +34,36 @@ NGUYEN_TAC_OECD = {
     "AN_TOAN": "1.4 Bền vững, an ninh và an toàn",
     "TRACH_NHIEM": "1.5 Trách nhiệm giải trình",
 }
+# Nhóm rủi ro theo NIST. Hệ thống AI tạo sinh (chatbot, công cụ viết, dịch, tóm tắt) dùng 12 nhóm của NIST AI 600-1 (2024, mục 2.1–2.12).
+# Hệ thống AI không tạo sinh (chấm điểm, phân loại, dự báo) dùng 7 đặc tính đáng tin cậy của NIST AI RMF 1.0 (tiền tố RMF_).
+NHOM_NIST = {
+    "CBRN": "600-1 · 2.1 CBRN Information or Capabilities",
+    "CONFABULATION": "600-1 · 2.2 Confabulation (bịa thông tin)",
+    "DANGEROUS_CONTENT": "600-1 · 2.3 Dangerous, Violent, or Hateful Content",
+    "DATA_PRIVACY": "600-1 · 2.4 Data Privacy",
+    "ENVIRONMENTAL": "600-1 · 2.5 Environmental Impacts",
+    "HARMFUL_BIAS": "600-1 · 2.6 Harmful Bias and Homogenization",
+    "HUMAN_AI_CONFIG": "600-1 · 2.7 Human-AI Configuration",
+    "INFO_INTEGRITY": "600-1 · 2.8 Information Integrity",
+    "INFO_SECURITY": "600-1 · 2.9 Information Security",
+    "INTELLECTUAL_PROPERTY": "600-1 · 2.10 Intellectual Property",
+    "OBSCENE_CONTENT": "600-1 · 2.11 Obscene, Degrading, and/or Abusive Content",
+    "VALUE_CHAIN": "600-1 · 2.12 Value Chain and Component Integration",
+    "RMF_VALID_RELIABLE": "AI RMF · Valid and Reliable (đúng, tin cậy)",
+    "RMF_SAFE": "AI RMF · Safe (an toàn)",
+    "RMF_SECURE_RESILIENT": "AI RMF · Secure and Resilient (an ninh, chống chịu)",
+    "RMF_ACCOUNTABLE_TRANSPARENT": "AI RMF · Accountable and Transparent (giải trình, minh bạch)",
+    "RMF_EXPLAINABLE": "AI RMF · Explainable and Interpretable (giải thích được)",
+    "RMF_PRIVACY": "AI RMF · Privacy-Enhanced (quyền riêng tư)",
+    "RMF_FAIR": "AI RMF · Fair, with Harmful Bias Managed (công bằng)",
+}
+# Mức rủi ro theo Luật Trí tuệ nhân tạo 134/2025/QH15, Điều 9. KHONG_AP_DUNG: quy tắc viết tay, không phải hệ thống AI.
+MUC_LUAT = {
+    "CAO": "Điều 9 khoản 1 điểm a: có thể gây thiệt hại đáng kể đến tính mạng, sức khỏe, quyền và lợi ích hợp pháp",
+    "TRUNG_BINH": "Điều 9 khoản 1 điểm b: có thể gây nhầm lẫn, tác động hoặc thao túng người dùng không nhận biết đang tương tác với AI",
+    "THAP": "Điều 9 khoản 1 điểm c: các trường hợp còn lại",
+    "KHONG_AP_DUNG": "Không phải hệ thống AI (quy tắc cố định viết tay); vẫn có thể vi phạm luật khác",
+}
 TAN_SUAT = {"MOI_QUYET_DINH", "MOI_PHIEN_BAN", "HANG_TUAN", "HANG_THANG", "HANG_QUY", "LIEN_TUC"}
 CUSTODIAN = re.compile(r"\b(data engineering|it|phòng it|kỹ thuật|ky thuat|hạ tầng|team data|data team)\b", re.I)
 # Từ "đẹp mà không đo được": một yêu cầu chỉ có những từ này và không có con số là chưa kiểm được.

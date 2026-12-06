@@ -57,7 +57,7 @@ Mở `ngay-07/yeu-cau-kiem-duoc.csv`. Viết lại Y1–Y4 từ câu mơ hồ th
 python3 scripts/kiem_yeu_cau_ai.py
 ```
 
-## Lab 7 · Datasheet cho DriverFast (50 phút)
+## Lab A · Datasheet cho DriverFast (48 phút)
 
 **Bước 1 · Nguồn gốc (8′)** · `ngay-07/quyet-dinh-nguon.csv`
 
@@ -100,6 +100,62 @@ python3 scripts/kiem_datasheet.py
 python3 scripts/kiem_yeu_cau_ai.py
 ```
 
-**Bước 6 · Ghi chép và tự kiểm (6′)** · `ngay-07/lab-7.md`, rồi `python3 -m labkit`.
+**Bước 6 · Tự kiểm (4′)** · `python3 -m labkit`. Ba file Lab B còn `✗` là bình thường.
 
 Câu hỏi để thảo luận trong nhóm: bỏ cột `gioi_tinh` rồi thì làm sao biết mô hình có thiên lệch theo giới không?
+
+## Lab B · Danh mục AI, Luật 134, risk register (38 phút)
+
+**Bước 7 · Khảo sát và shadow AI (10′)** · đọc `du-lieu/khao-sat-ai.csv` (14 phản hồi), điền `ngay-07/khao-sat-phan-loai.csv`.
+
+| `phan_loai` | Khi nào | `ma_danh_muc` |
+|---|---|---|
+| `CHINH_THUC` | Hệ thống đã có trong `danh-muc-ai.csv` | Mã A.. |
+| `SHADOW` | Công cụ AI dùng mà chưa ai duyệt, chưa có trong danh mục | Mã A.. mới nhóm thêm vào danh mục, `shadow_ai = CO` |
+| `TRUNG_LAP` | Cùng phòng ban, cùng công cụ với một dòng khác, chỉ khác tên gọi | Số dòng gốc |
+| `TRANH_LUAN` | Chưa chắc là hệ thống AI | Để trống; lý do theo định nghĩa của OECD |
+
+Cùng công cụ nhưng **khác phòng ban** là hai cách dùng, không phải trùng.
+
+**Bước 8 · Phân loại theo Luật 134 (10′)** · `capstone/khung-ai/danh-muc-ai.csv`, cột `muc_rui_ro_luat` và `ly_do_phan_loai`.
+
+| Mức (Luật 134 Điều 9 khoản 1; NĐ 142/2026 Điều 6 khoản 3) | Khi nào |
+|---|---|
+| `CAO` | Thuộc một mục của Danh mục hệ thống AI rủi ro cao kèm QĐ 33/2026/QĐ-TTg |
+| `TRUNG_BINH` | Không thuộc Danh mục, nhưng có thể làm người dùng không nhận ra mình đang tương tác với AI hoặc nội dung do AI tạo (NĐ 142 Điều 9) |
+| `THAP` | Các trường hợp còn lại |
+
+Luật 134 Điều 9 khoản 2 nêu ba tiêu chí (quyền con người, lĩnh vực, quy mô), nhưng NĐ 142 dùng chúng để Thủ tướng lập Danh mục (Điều 8 khoản 1), không để nhà cung cấp tự xếp `CAO`. Vì vậy, trước hết đối chiếu **Danh mục hệ thống AI rủi ro cao** ban hành kèm Quyết định 33/2026/QĐ-TTg (hiệu lực 15/8/2026; 6 lĩnh vực: giáo dục, dân tộc và tôn giáo, y tế, ngân hàng, tố tụng, giao thông vận tải). Đọc phạm vi từng mục, không chỉ tên lĩnh vực: mục VI.5 (chấm điểm hồ sơ) chỉ áp cho quản lý nhà nước, dịch vụ công thuộc Bộ Xây dựng; mục VI.6 (sinh trắc học thời gian thực) chỉ áp tại đầu mối giao thông để xử lý vi phạm. Danh mục không có tuyển dụng. Hệ thống không thuộc mục nào thì theo luật là `TRUNG_BINH` hoặc `THAP`; nếu tác động nội bộ vẫn CAO, ghi ở `muc_tac_dong`, đưa vào risk register và ghi đó là ứng viên đề xuất bổ sung Danh mục (NĐ 142 Điều 8 khoản 1). Xếp `CAO` mà không chỉ ra mục của Danh mục là lỗi bị trừ điểm.
+
+**Ví dụ thật trên cổng một cửa.** Cổng thông tin điện tử và cơ sở dữ liệu quốc gia về trí tuệ nhân tạo (https://ai.dda.gov.vn, Cục Công nghệ số và Trí tuệ nhân tạo, Bộ KH&CN) đang hoạt động. Muốn khai báo phân loại thì phải có tài khoản đã được Cục duyệt. Chưa có công cụ phân loại tự động mở công khai. Theo mục Câu hỏi thường gặp của cổng, nhà cung cấp tự phân loại và chịu trách nhiệm trước pháp luật. Hệ thống rủi ro trung bình hoặc cao phải lập hồ sơ thông báo cho Bộ KH&CN qua cổng. Mục "Hệ thống trí tuệ nhân tạo" công khai các hệ thống đã được duyệt công bố (ảnh chụp ngày 06/12/2026):
+
+| Hệ thống đã công bố | Mức trên cổng | Câu hỏi cho nhóm |
+|---|---|---|
+| Aha AI Studio (Ahamove): tạo ảnh và video quảng cáo bằng AI | `TRUNG_BINH` | Khớp dòng nào trong bảng trên? So với A06, A13 của CaseCo |
+| Carebot AI CXR (y tế, chẩn đoán hình ảnh) | `TRUNG_BINH` | Thuộc y tế mà vẫn không phải `CAO`: tra phạm vi các mục y tế của Danh mục và ngoại lệ NĐ 142 Điều 8 khoản 2 |
+| Trợ lý AI xử lý thủ tục hành chính cho cán bộ (VNPT) | `CAO` | Thuộc mục nào của Danh mục? So với A10 DriverFast, vì sao hai mức khác nhau |
+
+![Aha AI Studio, rủi ro trung bình](../assets/cong-ai/ahamove-aha-ai-studio-trung-binh.jpg)
+![Carebot AI CXR, rủi ro trung bình](../assets/cong-ai/carebot-ai-cxr-trung-binh.jpg)
+![Trợ lý AI xử lý TTHC cho cán bộ, rủi ro cao](../assets/cong-ai/vnpt-tro-ly-tthc-cao.jpg)
+
+Mức trên cổng là mức nhà cung cấp tự khai và đã được duyệt công bố. Đó là một điểm dữ liệu để đối chiếu, không thay cho việc tự đọc Danh mục.
+
+Nếu chưa xác định được mức rủi ro, nhà cung cấp được đề nghị Bộ KH&CN hướng dẫn phân loại trên cơ sở hồ sơ kỹ thuật (Luật 134 Điều 10 khoản 4). QĐ 367/QĐ-TTg (mục 4 điểm e) giao Bộ KH&CN làm việc này thường xuyên; trong Bộ, QĐ 2362/QĐ-BKHCN giao Viện Công nghệ số và Chuyển đổi số quốc gia chủ trì. Đến 06/12/2026 chưa thấy tài liệu hướng dẫn phân loại nào được công bố, nên lớp vẫn tự đối chiếu Danh mục QĐ 33/2026.
+
+**Bước 9 · Risk register (18′)** · `ngay-07/risk-register.csv`, ít nhất 8 rủi ro.
+
+| Cột | Giá trị |
+|---|---|
+| `nhom_nist` | Một trong 12 nhóm NIST AI 600-1 cho AI tạo sinh (`CONFABULATION`, `DATA_PRIVACY`, `INFO_SECURITY`, …) hoặc đặc tính AI RMF cho AI khác (`RMF_FAIR`, `RMF_PRIVACY`, `RMF_EXPLAINABLE`, `RMF_VALID_RELIABLE`, …); danh sách đủ trong `scripts/_chung.py` |
+| `kha_nang`, `tac_dong` | Số nguyên 1–5; điểm = tích hai số |
+| `bang_chung` | Có con số; rủi ro của DriverFast lấy số từ Lab A |
+| `kiem_soat` | Cụ thể: ai làm gì, khi nào, ngưỡng bao nhiêu |
+| `owner` | Chức danh nghiệp vụ, không phải IT hay Data Engineering |
+
+```bash
+python3 scripts/kiem_risk_register.py
+python3 -m labkit
+```
+
+Câu hỏi để thảo luận: rủi ro điểm cao nhất của nhóm nằm ở DriverFast hay ở một công cụ shadow mà không ai duyệt?
