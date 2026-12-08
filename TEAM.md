@@ -2,7 +2,7 @@
 
 - **Tên nhóm** Hội Đồng Bảo An LHQ
 - **Lớp** AI.20K - cohort 5 (L3-4) · Track 5
-- **Nhóm đọc chéo datasheet của chúng tôi**
+- **Nhóm đọc chéo datasheet của chúng tôi** Chưa đọc chéo.
 
 ## Thành viên
 
@@ -35,5 +35,5 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 ### @AnK17-UIT
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Phân loại 6 sự cố, lập bảng quyết định cho 15 thuộc tính, hoàn thiện datasheet DriverFast, đánh giá 8 rủi ro trên 6 hệ thống và đối chiếu charter với sổ rủi ro.
+- Điều học được: Mình thấy khó nhất là chọn đặc trưng khi một cột có ích cũng có thể tiết lộ tuổi hoặc giới tính. Bỏ quá nhiều cột thì mô hình còn ít dữ liệu để học. Với DriverFast, mình giữ điểm test và số vi phạm làm đầu vào dự kiến, rồi kiểm tra xem hai cột này còn mang thông tin về giới hoặc tuổi đến mức nào.
