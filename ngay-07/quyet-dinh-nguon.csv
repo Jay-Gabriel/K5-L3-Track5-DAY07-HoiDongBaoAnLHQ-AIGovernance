@@ -1,5 +1,5 @@
 nguon,quyet_dinh,can_cu,loc_bo,ghi_chu
-S1A_APP,…,…,,
-S1B_APP,…,…,,
-S2_MOI_GIOI,…,…,,
-S3_DOI_TAC,…,…,,
+S1A_APP,LOAI,"Trượt tiêu chí mục đích (Luật 91/2025 Điều 9): hồ sơ 2023–2024 chỉ có điều khoản chung 'cải thiện dịch vụ', chưa có đồng ý riêng cho huấn luyện mô hình AI.",,"Báo Pháp chế nếu cân nhắc xin đồng ý bổ sung hợp lệ."
+S1B_APP,DUNG_CO_DIEU_KIEN,"Hợp pháp và đúng mục đích: có ô đồng ý riêng không tick sẵn cho việc dùng hồ sơ đã ẩn tên để huấn luyện mô hình (Luật 91/2025 Điều 9, Điều 30). Phải lọc bỏ hồ sơ đã phản đối huấn luyện.",phan_doi_huan_luyen=co,"Giữ 977 hồ sơ đồng ý chưa phản đối; kiểm tra thiên lệch nhãn của nhân viên tuyển dụng, biến đại diện và tỷ lệ chọn giữa các nhóm trước khi huấn luyện."
+S2_MOI_GIOI,LOAI,"Trượt tiêu chí hợp pháp và độ tin cậy nhãn: dữ liệu mua từ công ty môi giới (120 triệu đồng) không có bằng chứng đồng ý, vi phạm quy định cấm mua bán dữ liệu cá nhân (Luật 91/2025); nhãn do bên bán tự gán theo tiêu chí không rõ.",,"Báo Pháp chế và phòng Mua hàng xử lý rủi ro pháp lý từ hóa đơn mua dữ liệu năm 2024 và tiêu hủy bản sao."
+S3_DOI_TAC,LOAI,"Trượt tiêu chí mục đích và nhãn: hợp đồng sáp nhập 2023 chỉ cho phép 'phục vụ vận hành' đội xe cũ, chưa có cơ sở pháp lý để huấn luyện AI; nhãn tuyển dụng của hãng cũ áp dụng tiêu chí khác CaseCo.",,"Báo Pháp chế rà soát phạm vi kế thừa hợp đồng sáp nhập nếu muốn xin cơ sở mới."
